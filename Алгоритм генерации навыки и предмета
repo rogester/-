@@ -1,0 +1,21 @@
+func drop_item():
+	if enemy_type == "yellowDino" or enemy_type == "greenDino":
+		var roll = randf()
+		if roll <= 0.10:
+			if Globals.current_skill == null:
+				var skill_id = Data.skills.keys().pick_random()
+				spawn_item(skill_id) 
+				print("[TERMINAL] С врага выпал НАВЫК: ", skill_id)
+		elif roll <= 0.30:
+			var loot_id = Data.loot.keys().pick_random()
+			spawn_item(loot_id)
+			print("[TERMINAL] С врага выпал ПРЕДМЕТ: ", loot_id)
+
+func spawn_item(item_id):
+	var path := "res://Scenes/Items/items_pickup.tscn"
+	if not ResourceLoader.exists(path): return
+	var item_scene = load(path)
+	var item = item_scene.instantiate()
+	item.item_id = item_id
+	item.global_position = global_position
+	Globals.mainNode.add_child.call_deferred(item)
